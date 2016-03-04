@@ -38,5 +38,5 @@ AreaCon can be used in a variety of different ways. However, calls to AreaCon fo
 
 That's all there is to it! Note that AreaCon can also be used for a variety of other basic geometric operations, e.g., finding centroids. Source code documentation is included in pdf form with the AreaCon download, or can be found here. Additional tips and troubleshooting can be found on the FAQ page. 
 
-[test](https://github.com/jrpeters/AreaCon/tree/master/Documentation/html/index.html)
+[test](http://htmlpreview.github.com/?https://github.com/jrpeters/AreaCon/tree/master/Documentation/html/index.html)
 
