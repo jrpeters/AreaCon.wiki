@@ -1,6 +1,6 @@
 ##Primary References
 
-AreaCon is primarily a numerical implementation of the partitioning algorithms found in the following:
+AreaCon is primarily a numerical implementation of the algorithms found in the following:
 
 <pre>
 @article{RP-PF-RB:13,
