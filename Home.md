@@ -1,5 +1,7 @@
 #Welcome to the AreaCon wiki!
 
+This Wiki is meant as an interactive platform for contributors to provide information that they feel will benefit other AreaCon users and/or better the overall project. Note that high-level information about the project is also provided on the [project page](http://www.areacon.org); however, more extensive documentation and low-level details is hosted here.     
+
 ##What is AreaCon?
 
 AreaCon is a free open source C++ library for performing area-constrained partitioning operations on convex, 2D polygonal regions. It is intended primarily for use in robot and mobile sensor network applications in which the workspace is to be divided among the available agents in an optimal way. AreaCon allows the user to specify the final weighted area of each of the resultant regions, thus providing a natural load-balancing that is useful in a variety of static and dynamic coverage applications, as well as a variety of applications that involve optimal division of workload. Specifically, given a prior density defined over a polygonal region of interest, AreaCon provides a numerical implementation of a theoretically rigorous, bio-inspired algorithm that systematically divides the region into a set of disjoint, convex, and centroidal regions with pre-specified areas. The entire library consists of a single compilation unit (one .hpp and one .cpp file), which has dependence on a single free and open source third party library ([the Clipper Library](http://www.angusj.com/delphi/clipper.php)). It can therefore be seamlessly integrated into larger, more complex planning codes that require simple load-balancing steps without the weight of a larger computational geometry library.
@@ -38,5 +40,17 @@ AreaCon can be used in a variety of different ways. However, calls to AreaCon fo
 
 That's all there is to it! Note that AreaCon can also be used for a variety of other basic geometric operations, e.g., finding centroids. Source code documentation is included in pdf form with the AreaCon download, or can be found here. Additional tips and troubleshooting can be found on the FAQ page. 
 
-[test](http://htmlpreview.github.com/?https://github.com/jrpeters/AreaCon/tree/master/Documentation/html/index.html)
+##Citing AreaCon
+
+Please cite AreaCon wherever possible. For convenience, a bibtex citation is provided below:
+<pre>
+@Misc{AreaCon:16,
+  author =        {J.R. Peters and Contributors},
+  title =         {The {AreaCon} Library},
+  howpublished =  {\texttt{http://www.areacon.org}},
+  year =          {2016},
+  note =          {v. 1},
+  abstract =      {A C++ library for area-constrained partitioning.},
+}
+</pre>
 
