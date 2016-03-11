@@ -1,5 +1,9 @@
 [Home](https://github.com/jrpeters/AreaCon/wiki)
 
 [Usage](https://github.com/jrpeters/AreaCon/wiki/Usage)
-+ [Creating Polygons](https://github.com/jrpeters/AreaCon/wiki/Usage#CreatingPolygons)
-+ [Polygons for Partitioning](https://github.com/jrpeters/AreaCon/wiki/Usage#PolyPartition)
+* [Polygons](https://github.com/jrpeters/AreaCon/wiki/Usage#Polygons)
+    + [Creating Polygons](https://github.com/jrpeters/AreaCon/wiki/Usage#CreatingPolygons)
+    + [Polygons for Partitioning](https://github.com/jrpeters/AreaCon/wiki/Usage#PolyPartition)
+* [Density Functions](https://github.com/jrpeters/AreaCon/wiki/Usage#Density)
+    + [Discretizing Densities](https://github.com/jrpeters/AreaCon/wiki/Usage#Discretize_Density)
+    + [Graphical Example](https://github.com/jrpeters/AreaCon/wiki/Usage#Example)
