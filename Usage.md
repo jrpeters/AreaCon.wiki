@@ -20,7 +20,7 @@ A more quantitative (but slightly more tedious) check is to see if all of the in
 
 The other major driving force in a generic area-constrained partitioning problem is the underlying prior probability density function (sometimes just called a "prior"). Indeed, the entire reason for constructing an area-constrained partition of a polygonal space is so that each individual region has a pre-specified weighted area, and the prior is what determines how this area is calculated. As such, it is crucial that users of AreaCon understand precisely how the software represents and handles priors to ensure that the results produced by the software are consistent with the underlying environment.
 
-###Discretizing Density Functions <a name="discretizing_density"></a>
+###Discretizing Density Functions <a name="Discretizing_Density"></a>
 
 Although AreaCon performs geometric manipulations of polygons in continuous space, it requires a discrete representation of the underlying prior in order to perform integration and other operations required by the partitioning algorithm. Therefore, the software implicitly assumes that there is a uniform grid that covers the polygonal region of interest, and that the value of some continuous prior evaluated at each grid point is available. AreaCon stores the list of values as a representation of the continuous function. 
 
@@ -32,7 +32,7 @@ To create a discrete density that can be used by AreaCon, users should do the fo
 
 Once the density grid is created and values are assigned, all that remains is to create a vectorized version of the density. To do so, simply create a `std::vector<double>` of size _Nx*Ny_ (called, for instance, `Example`) and store the density grid as follows: Assign indices ranging _0_ to _Nx-1_ to the grid columns, starting from the left side and working right, and assign indices ranging from _0_ to _Ny-1_ to the grid rows, starting from the bottom and working up. Then, store the value associated with the _(i,j)_th grid point in `Example[i*Ny+j]`.
 
-###Graphical Example<a name = #example></a>  
+###Graphical Example<a name = #Example></a>  
 
 
 
