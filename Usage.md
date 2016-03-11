@@ -1,6 +1,6 @@
 This page provides detailed information about key operations and objects in AreaCon.
 
-##Polygons
+##Polygons<a name="Polygons"></a>
 ###Creating Polygons<a name="CreatingPolygons"></a>
 Polygons are the most basic object involved in partitioning operations, since a partition (at least, in this context), is essentially a collection of polygons. In its current form, AreaCon can only store polygons that are _simple_, that is, polygons that consist of a single shape with non-intersecting edges (this is all that is necessary to perform the operations that AreaCon is designed for). Simple polygons are created and stored using the `Poly` class, which primarily serves as a container for storing the list of vertices which make up the polygon. Individual vertices are stored using the `Point` class, and the vertex list is stored as a `std::vector`. 
 
@@ -15,6 +15,26 @@ Polygons that are to be used for partitioning have the additional requirement th
 **How do I tell if a polygon is convex?**: There are a number of ways to test if a polygon is convex, but in the vast majority of cases it is easy to tell if a polygon is convex by graphical inspection. Graphically, a polygon is convex if any two points inside the polygon can be connected by a line that lies entirely inside the polygon. See below:
 
 A more quantitative (but slightly more tedious) check is to see if all of the interior angles are less than 180 degrees. 
+
+##Density Functions<a name="Density"></a>
+
+The other major driving force in a generic area-constrained partitioning problem is the underlying prior probability density function (sometimes just called a "prior"). Indeed, the entire reason for constructing an area-constrained partition of a polygonal space is so that each individual region has a pre-specified weighted area, and the prior is what determines how this area is calculated. As such, it is crucial that users of AreaCon understand precisely how the software represents and handles priors to ensure that the results produced by the software are consistent with the underlying environment.
+
+###Discretizing Density Functions <a name="discretizing_density"></a>
+
+Although AreaCon performs geometric manipulations of polygons in continuous space, it requires a discrete representation of the underlying prior in order to perform integration and other operations required by the partitioning algorithm. Therefore, the software implicitly assumes that there is a uniform grid that covers the polygonal region of interest, and that the value of some continuous prior evaluated at each grid point is available. AreaCon stores the list of values as a representation of the continuous function. 
+
+To create a discrete density that can be used by AreaCon, users should do the following. First, decide on the number of horizontal and vertical grid points that should be used. These parameters are referred to as _Nx_ and _Ny_, respectively. Second, draw a tight bounding box around the region of interest whose sides are aligned with the horizontal and vertical axis. Therefore, points on the region boundary should be touching the bounding box, but no points should lie outside. Then, place _Nx x Ny_ grid points uniformly throughout the bounding box such that the first and last row/column of points lie on the boundary of the box. As such, the horizontal spacing between successive grid points should be _dx = (max{x}-min{x})/(Nx-1)_ and the vertical spacing between successive points should be _dx = (max{x}-min{x})/(Nx-1)_. Next, assign values to each grid point. Points that lie outside of the region of interest will not affect the calculation, but they need to be assigned a value anyway.
+
+**IMPORTANT**: AreaCon will treat the value assigned to each grid point as if it were the value of a continuous probability density function evaluated at the particular point in question. Therefore, **do not** multiply density values by the grid spacing (_dx x dy_). In other words, do not create a probability mass function that is analogous to the continuous function. Rather, simply evaluate the continuous function at the grid points.
+
+**Note:** The function that is evaluated at each of the grid points need not be a "true" probability density function since it need not be normalized (AreaCon will do this automatically).
+
+Once the density grid is created and values are assigned, all that remains is to create a vectorized version of the density. To do so, simply create a `std::vector<double>` of size _Nx*Ny_ (called, for instance, `Example`) and store the density grid as follows: Assign indices ranging _0_ to _Nx-1_ to the grid columns, starting from the left side and working right, and assign indices ranging from _0_ to _Ny-1_ to the grid rows, starting from the bottom and working up. Then, store the value associated with the _(i,j)_th grid point in `Example[i*Ny+j]`.
+
+###Graphical Example<a name = #example></a>  
+
+
 
 
 
