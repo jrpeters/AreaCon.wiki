@@ -32,7 +32,7 @@ To create a discrete density that can be used by AreaCon, users should do the fo
 
 Once the density grid is created and values are assigned, all that remains is to create a vectorized version of the density. To do so, simply create a `std::vector<double>` of size _Nx*Ny_ (called, for instance, `Example`) and store the density grid as follows: Assign indices ranging _0_ to _Nx-1_ to the grid columns, starting from the left side and working right, and assign indices ranging from _0_ to _Ny-1_ to the grid rows, starting from the bottom and working up. Then, store the value associated with the _(i,j)_th grid point in `Example[i*Ny+j]`.
 
-###Graphical Example<a name = #Example></a>  
+###Graphical Example<a name = "Example"></a>  
 
 
 
