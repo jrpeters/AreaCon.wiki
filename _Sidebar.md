@@ -11,9 +11,16 @@
     + [Parameter Definitions](https://github.com/jrpeters/AreaCon/wiki/Usage#Definitions)
     + [Choosing Parameters](https://github.com/jrpeters/AreaCon/wiki/Usage#Definitions)
 
+[Theory](https://github.com/jrpeters/AreaCon/wiki/Theory)
+
+[Examples](https://github.com/jrpeters/AreaCon/wiki/Examples)
+
+
 [References](https://github.com/jrpeters/AreaCon/wiki/References)
 * [Primary References](https://github.com/jrpeters/AreaCon/wiki/References#Primary)
 * [Partitioning Concepts](https://github.com/jrpeters/AreaCon/wiki/References#Partitioning)
 * [Numerical Algorithms](https://github.com/jrpeters/AreaCon/wiki/References#Numerical)
+
+[Links](https://github.com/jrpeters/AreaCon/wiki/Links)
 
 [License and Acknowledgements](https://github.com/jrpeters/AreaCon/wiki/License-and-Acknowledgements)
