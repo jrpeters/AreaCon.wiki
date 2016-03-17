@@ -10,3 +10,5 @@
 * [Algorithmic Parameters](https://github.com/jrpeters/AreaCon/wiki/Usage#Parameters)
     + [Parameter Definitions](https://github.com/jrpeters/AreaCon/wiki/Usage#Definitions)
     + [Choosing Parameters](https://github.com/jrpeters/AreaCon/wiki/Usage#Definitions)
+
+[License and Acknowledgements](https://github.com/jrpeters/AreaCon/wiki/License-and-Acknowledgements)
