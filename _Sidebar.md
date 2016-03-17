@@ -7,3 +7,6 @@
 * [Density Functions](https://github.com/jrpeters/AreaCon/wiki/Usage#Density)
     + [Discretizing Densities](https://github.com/jrpeters/AreaCon/wiki/Usage#Discretizing_Density)
     + [Graphical Example](https://github.com/jrpeters/AreaCon/wiki/Usage#Example)
+* [Algorithmic Parameters](https://github.com/jrpeters/AreaCon/wiki/Usage#Parameters)
+    + [Parameter Definitions](https://github.com/jrpeters/AreaCon/wiki/Usage#Definitions)
+    + [Choosing Parameters](https://github.com/jrpeters/AreaCon/wiki/Usage#Definitions)
