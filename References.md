@@ -1,4 +1,4 @@
-##Primary References
+##Primary References<a name = "Primary"></a>
 
 AreaCon is primarily a numerical implementation of the algorithms found in the following:
 
@@ -55,7 +55,7 @@ The algorithms used by AreaCon are also influenced by this work
 }
 </pre>
 
-##Voronoi Diagrams, Power Diagrams, and Other Partitioning Concepts
+##Voronoi Diagrams, Power Diagrams, and Other Partitioning Concepts<a name = "Partitioning"></a>
 
 Information regarding basic geometric concepts that commonly appear in partitioning problems can be found here (the literature on partitioning is vast, so this is by no means an exhaustive list):
 <pre>
@@ -136,7 +136,7 @@ A few references regarding relevant partitioning problems in the context of dyna
 }
 </pre>
 
-##Computer Arithmetic and Numerical Methods
+##Computer Arithmetic and Numerical Methods <a name = "Numerical"></a>
 
 A few good books with extensive information on numerical methods are listed here:
 <pre>
