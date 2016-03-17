@@ -35,7 +35,9 @@ Once the density grid is created and values are assigned, all that remains is to
 ###Graphical Example<a name = "Example"></a>  
 <p align = "center">[[https://github.com/jrpeters/AreaCon/blob/gh-pages/images/Density_Example.jpg]]</p>
 
-
+##Algorithmic Parameters<a name= "Parameters"></a>
+AreaCon computes partitions over a continuous space by discretizing the space and subsequently simulating solution curves to a continuous-time differential equation. As such, the behavior of AreaCon is somewhat sensitive to the algorithmic parameters that are chosen. The purpose of this section is to give some guidance as to how to choose appropriate parameters for your problem. 
+##Parameter Definitions<a name = "definitions"></a>
 
 
 
