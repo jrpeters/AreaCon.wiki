@@ -74,3 +74,25 @@ Numerical issues can sometimes arise if, during the course of the iterative part
 ####`Parameters::Robustness_Constant`
 
 There are many instances in which it is necessary to determine if entities in 2D space, e.g., two points, are numerically equal. Loosely speaking, the parameter `Parameters::Robustness_Constant` determines how close to each other two entities need to be in order for them to be considered equal by the numerical algorithm.
+
+####`Density::Nx`, `Density::Ny`
+
+These parameters specify the number of columns and rows, respectively, of grid points used for the discrete representation of the prior density. For example, if `Density::Nx = 50, Density::Ny = 100` AreaCon assumes that the density is represented via a uniform grid with 50 columns and 100 rows of points (see [Density](#Density)).
+
+###Choosing Appropriate Parameters
+
+The process of choosing appropriate parameter values is somewhat delicate, and is heavily influenced by a number of factors, including the characteristics of the particular problem or class of problems of interest, the desired degree of accuracy, and speed requirements. AreaCon has been defined with default parameter values that (at least in the author's experience) produce reasonable solutions in reasonable time for a number of common partitioning problems. However, it is impossible to define a set of universally appropriate values, so it is important that users take a moment to consider the affects of parameters on their particular problem. The list here is provided to give a bit of guidance to this process.
+
+####Scenario 1: The prior density function is highly concentrated in a few small regions, or is is highly spatially variant (has large spatial derivatives)
+
+**Recommendation:** Choose `Density::Ny, Density::Ny` large, and choose `Parameters::weights_step, Parameters::line_int_step` small. If speed is not a primary concern, it may also help to choose a large `Parameters::max_iterations_volume`
+
+####Scenario 2: A high degree of accuracy is required for the final configuration.
+
+**Recommendation:** Choose `Density::Ny, Density::Ny` large, choose `Parameters::volume_tolerance` and `Parameters::convergence_criterion` small, and choose all step-sizes (with the exception of `Parameters::centers_step`, which won't affect accuracy) small. Choosing large values for `Parameters::max_iterations_volume, Parameters::max_iterations_centers` may also be necessary for high precision/accuracy.
+
+####Scenario 3: The calculation needs to be very fast.
+
+**Recommendation:** Choose `Density::Ny, Density::Ny` small, choose `Parameters::volume_tolerance` and `Parameters::convergence_criterion` as large as possible, choose all step-sizes (with the exception of `Parameters::centers_step`, which won't affect accuracy) reasonably large (although one needs to be careful to retain numerical stability), and choosing a small value for `Parameters::max_iterations_volume`.
+
+    
