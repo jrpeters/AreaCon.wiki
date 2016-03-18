@@ -37,8 +37,40 @@ Once the density grid is created and values are assigned, all that remains is to
 
 ##Algorithmic Parameters<a name= "Parameters"></a>
 AreaCon computes partitions over a continuous space by discretizing the space and subsequently simulating solution curves to a continuous-time differential equation. As such, the behavior of AreaCon is somewhat sensitive to the algorithmic parameters that are chosen. The purpose of this section is to give some guidance as to how to choose appropriate parameters for your problem. 
-###Parameter Definitions<a name = "Definitions"></a>
+###Parameter Descriptions<a name = "Descriptions"></a>
 
+####`Parameters::centers_step`
 
+The area-constrained partitioning algorithm used by AreaCon iterates between two "modes:" 1) adjust centers, and 2) adjust weights (see [Theory](https://github.com/jrpeters/AreaCon/wiki/Theory/)). During the "adjust centers" mode, the algorithm looks at the current configuration, and moves the center (generator) of each region toward the centroid. The parameter `Parameters::centers_step` determines the percentage along the straight-line path between the current center location and the centroid that the current center should be moved. For example, if centers_step is 0.5, on each iteration of the "adjust centers" mode, the center will be moved to the mid-point between the current center location and the centroid.
 
+####`Parameters::weights_step`
+
+As mentioned, the partitioning algorithm iterates between two "modes": 1) adjust centers, and 2) adjust weights (see [Theory](https://github.com/jrpeters/AreaCon/wiki/Theory/)). During each iteration of the "adjust weights" mode, the new weights are chosen by approximating the (convergent) solution curve of a continuous-time ODE, and subsequently defining the new-weights to be the limiting configuration. To approximate solutions to the ODE, the algorithm uses a simple forward Euler method (see [references](https://github.com/jrpeters/AreaCon/wiki/References#Numerical)). The parameter `Parameters::weights_step` is the (uniform) step-size of the forward Euler method used.
+
+####`Parameters::line_int_step`
+
+AreaCon uses a simple trapezoidal rule in order to calculate line integrals. The parameter `Parameters::line_int_step` represents the normalized spacing used for the trapezoidal rule. For example, if calculating the integral along some line segment and line_int_step=0.1, then 10 uniformly-spaced points will be used for the trapezoidal rule. 
+
+####`Parameters::volume_tolerance`
+
+Each time AreaCon enters the "adjust weights" mode, the solution curve to a continuous-time ODE is simulated, and the new-weights are chosen according to the limiting behavior of the curve. Theoretically, the solution curve will converge to some fixed, limiting configuration, and, if the weights are chosen to exactly match this limiting configuration, then each region of the resulting partition will have the correct area. However, it will take infinite time to reach the limiting configuration, so it is necessary to approximate. The parameter `Parameters::volume_tolerance`, loosely speaking, determines when the weights are "close enough" to the ideal weights, at which point the algorithm enters the "adjust centers" mode. Smaller values indicate smaller acceptable error.
+
+####`Parameters::convergence_criterion`
+
+Each time AreaCon enters the "adjust centers" mode, the centroid of each region in the current configuration is calculated, and is compared to the location of the current center. If the centroid is "close enough" to the current configuration, then the partitioning operation terminates. The parameter `Parameters::convergence_criterion` determines the definition of "close enough". Smaller values indicate smaller acceptable error.
   
+####`Parameters::max_iterations_volume`
+
+Convergence during the "adjust weights" mode can be slow at times, in which case it is usually beneficial to run an iteration of the "adjust centers" mode, and then try to adjust weights again to see if convergence speed increases. The parameter `Parameters::max_iterations_volume` indicates the maximum number of Euler steps that can be taken during each iteration of the "adjust weights" mode before switching to the "adjust centers" mode.
+
+####`Parameters::max_iterations_center`
+
+The parameter `Parameters::max_iterations_center` specifies the maximum number of "adjust center" steps that can be taken before the partitioning algorithm is terminated.
+
+####`Parameters::Volume_Lower_Bound`
+
+Numerical issues can sometimes arise if, during the course of the iterative partitioning algorithm, the area of some region becomes too small. Therefore, the parameter `Parameters::Volume_Lower_Bound` specifies a lower bound to be enforced on the area of each region. The user is not allowed to specify a desired area that is smaller than this bound.
+
+####`Parameters::Robustness_Constant`
+
+There are many instances in which it is necessary to determine if entities in 2D space, e.g., two points, are numerically equal. Loosely speaking, the parameter `Parameters::Robustness_Constant` determines how close to each other two entities need to be in order for them to be considered equal by the numerical algorithm.
