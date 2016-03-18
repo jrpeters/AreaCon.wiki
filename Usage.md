@@ -35,6 +35,8 @@ Once the density grid is created and values are assigned, all that remains is to
 ###Graphical Example<a name = "Example"></a>  
 <p align = "center">[[https://github.com/jrpeters/AreaCon/blob/gh-pages/images/Density_Example.jpg]]</p>
 
+###Centroid Calculation with Density objects<a name="Centroids"></a> 
+
 ##Algorithmic Parameters<a name= "Parameters"></a>
 AreaCon computes partitions over a continuous space by discretizing the space and subsequently simulating solution curves to a continuous-time differential equation. As such, the behavior of AreaCon is somewhat sensitive to the algorithmic parameters that are chosen. The purpose of this section is to give some guidance as to how to choose appropriate parameters for your problem. 
 ###Parameter Descriptions<a name = "Descriptions"></a>
@@ -87,12 +89,87 @@ The process of choosing appropriate parameter values is somewhat delicate, and i
 
 **Recommendation:** Choose `Density::Ny, Density::Ny` large, and choose `Parameters::weights_step, Parameters::line_int_step` small. If speed is not a primary concern, it may also help to choose a large `Parameters::max_iterations_volume`
 
-####Scenario 2: A high degree of accuracy is required for the final configuration.
+####Scenario 2: The prior density function is uniform, or doesn't vary much across the entire region. 
+
+**Recommendation:** Choose `Density::Ny, Density::Ny` very small, and choose `Parameters::weights_step, Parameters::line_int_step` somewhat large, and choose `Parameters::max_iterations_volume` relatively small.
+
+####Scenario 3: A high degree of accuracy is required.
 
 **Recommendation:** Choose `Density::Ny, Density::Ny` large, choose `Parameters::volume_tolerance` and `Parameters::convergence_criterion` small, and choose all step-sizes (with the exception of `Parameters::centers_step`, which won't affect accuracy) small. Choosing large values for `Parameters::max_iterations_volume, Parameters::max_iterations_centers` may also be necessary for high precision/accuracy.
 
-####Scenario 3: The calculation needs to be very fast.
+####Scenario 4: The calculation needs to be very fast, and accuracy isn't a primary concern.
 
 **Recommendation:** Choose `Density::Ny, Density::Ny` small, choose `Parameters::volume_tolerance` and `Parameters::convergence_criterion` as large as possible, choose all step-sizes (with the exception of `Parameters::centers_step`, which won't affect accuracy) reasonably large (although one needs to be careful to retain numerical stability), and choosing a small value for `Parameters::max_iterations_volume`.
+
+###Common Problems with Parameter Selection<a name = "Problems"></a>
+
+Here are a few common issues and some parameter adjustments that may help.
+
+####Problem 1: The partition calculation is taking a very long time, and the output volume errors are fluctuating rapidly when the calculation is running
+
+**Recommendation:** This usually indicates numerical instability. The easiest way to fix this would be to decrease `Parameters::weights_step`, and possibly `Parameters::line_int_step`. If possible, increasing `Density::Nx, Density::Ny` can also help. If accuracy isn't a primary issue, sometimes increasing `Parameters::volume_tolerance` can also help.
+
+####Problem 2: The partition calculation seems like it is stuck, and the terminal output is displaying "inf"
+
+**Recommendation:** This is most likely a numerical issue caused by `Parameters::Volume_Lower_Bound` being too small. Increase this parameter and it should fix the issue.
+
+####Problem 3: The partition calculation is taking a long time, and the output volume error doesn't seem to be changing much on each iteration. 
+
+**Recommendation:** If the prior density function is somewhat uniform, then this can most easily be fixed by increasing `Partition::weights_step`. If the density is highly concentrated in a small area (sometimes called a "stiff" problem), then it can sometimes help to decrease `Partition::max_iterations_volume` to force the program to iterate between modes faster. 
+
+####Problem 4: The program is behaving strangely, or numerical overflows are occurring
+
+**Recommendation:** AreaCon works best when the coordinates/distances are on the order of tens or hundreds. If the program is behaving oddly, or numerical overflows are occurring, it would probably be beneficial to scale all distances to lie within this range before using AreaCon. Another possible fix is to alter the value of `Parameters::Robustness_Constant`(usually larger values will help). 
+
+####Problem 5: The regions resulting from the partition calculation have the wrong area.
+
+**Recommendation:** This is usually the result of `Parameters::max_iteration_volume` being too small. This may also happen due to numerical error. Try decreasing the volumetric error tolerance, i.e., `Parameters::volume_tolerance`, and/or decreasing the step-size, i.e., `Parameters::weights_step`. This can also happen if the underlying density is too coarse, i.e., `Density::Nx, Density::Ny` are too small.
+
+####General Rule
+If accuracy or stability is an issue, decrease step sizes (except for `Parameters::centers_step`), decrease error tolerances, and increase the max allowable iterations. If speed is an issue, then do the opposite. 
+
+##Partition Objects
+
+The `Partition` object is the main platform for performing partitioning operations. This section discusses the proper creation, initialization, and usage of these objects for partitioning calculations. 
+
+###Creating a Partition Object<a name = "Creating_Partition"></a>
+
+Creating the actual partition object is straightforward once all of the necessary components have been created. To create a meaningful partition object, the following are required at the time of creation: 
+* The number of regions, `NRegions`,
+* A `Density` object, `Prior`,
+* A vector specifying the desired (normalized) area of each region, `desired_area`, and
+* A `Parameters` object, `Alg_Params`, containing all algorithmic parameters.
+
+A default constructor does exist for the `Partition` class, but nothing useful can really be done until the aforementioned variables are set. This can be done after creation of an initial `Partition` object using `Partition::SetPartitionVariables`.
+
+###Initializing the Partition Object<a name = "Initialize"></a>
+
+After creating the `Partition` object, there is one additional initialization step that needs to be done before the final partitioning calculation is started: initial values for the centers (generators) and weights need to be chosen. This step is accomplished by calling `Partition::InitializePartition`. If the function is called with no arguments, AreaCon will automatically choose an appropriate initial values. However, the user also has the option of manually choosing the initial centers and weights. If manually chosen, care must be taken to ensure that centers are distinct and lie within the region of interest, otherwise errors will occur. 
+
+Automatically generated centers and weights will allow AreaCon to calculate a high-quality solution. However, if additional information about the operational environment is known, then initial centers and weights can be strategically chosen in a way that can drastically speed computation time. For example, it _may_ be beneficial to cluster the initial centers in regions of high density, and choose initial weights proportional to the desired region areas. 
+
+###Calculating Partitions<a name="Calculating_Partitions">
+
+Once a `Partition` object is created and initialized, then the main partitioning operation is called via the function `Partition::Calculate_Partition`. Notice that the inputs to the function determine if the output is to be recorded via a text file.
+
+Once the calculation finishes, the covering and centers can be accessed via the functions `Partition::GetCovering` and `Partition::GetCenters`, respectively. More information and low level details about function usage is found in the [source documentation](http://www.areacon.org/Documentation).
+
+##Other Tips<a name="Tips"></a>
+
+* Before performing any partitioning calculations, make absolutely sure that the region that is being partitioned is convex. If it is not, AreaCon will behave unpredictably. There are a few cases where it is possible to calculate partitions of non-convex areas using AreaCon (see [example](http://github.com/jrpeters/AreaCon/wiki/Examples)); however, the library is not designed for this case and AreaCon will not produce a meaningful solution in the general case.
+
+* Scale all distances to lie on the order of tens or hundreds. In the authors experience, AreaCon works best at this scale.
+
+* Choose step-sizes and other granularity-related parameters very coarse initially, and make them finer only if necessary. In the author's experience, AreaCon is relatively robust to large step-sizes and these will usually give the best computation times.  
+
+* Think carefully about the underlying structure of the problem or class of problems at hand, and use that knowledge as an advantage in choosing parameters, initializing, etc. This can also be used to guide optimization of the algorithm. For example, if the prior density is uniform and AreaCon is still taking a long time, chances are that better parameter choice exist. 
+
+ 
+
+
+
+
+
+
 
     
