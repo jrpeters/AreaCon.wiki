@@ -19,6 +19,13 @@
 * [Other Tips](https://github.com/jrpeters/AreaCon/wiki/Usage#Tips)
 
 [Theory](https://github.com/jrpeters/AreaCon/wiki/Theory)
+* [Partitions](https://github.com/jrpeters/AreaCon/wiki/Theory#Partitions_Theory)
+    + [Definition](https://github.com/jrpeters/AreaCon/wiki/Theory#Definition_Theory)
+    + [Types](https://github.com/jrpeters/AreaCon/wiki/Theory#Types_Theory)
+* [AreaCon's Algorithm](https://github.com/jrpeters/AreaCon/wiki/Theory#AreaCon_Theory)
+    + [Overview](https://github.com/jrpeters/AreaCon/wiki/Theory#General_Steps_Theory)
+    + [Weight Adjustment](https://github.com/jrpeters/AreaCon/wiki/Theory#Weights_Theory)
+    + [Center Adjustment](https://github.com/jrpeters/AreaCon/wiki/Theory#Centers_Theory)
 
 [Examples](https://github.com/jrpeters/AreaCon/wiki/Examples)
 
