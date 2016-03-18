@@ -128,7 +128,7 @@ Here are a few common issues and some parameter adjustments that may help.
 ####General Rule
 If accuracy or stability is an issue, decrease step sizes (except for `Parameters::centers_step`), decrease error tolerances, and increase the max allowable iterations. If speed is an issue, then do the opposite. 
 
-##Partition Objects
+##Partition Objects<a name = "Partition"></a>
 
 The `Partition` object is the main platform for performing partitioning operations. This section discusses the proper creation, initialization, and usage of these objects for partitioning calculations. 
 
