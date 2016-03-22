@@ -9,7 +9,7 @@
     + [Graphical Example](https://github.com/jrpeters/AreaCon/wiki/Usage#Example)
     + [Centroid Calculation](https://github.com/jrpeters/AreaCon/wiki/Usage#Centroids)
 * [Algorithmic Parameters](https://github.com/jrpeters/AreaCon/wiki/Usage#Parameters)
-    + [Parameter Definitions](https://github.com/jrpeters/AreaCon/wiki/Usage#Descriptions)
+    + [Parameter Descriptions](https://github.com/jrpeters/AreaCon/wiki/Usage#Descriptions)
     + [Choosing Parameters](https://github.com/jrpeters/AreaCon/wiki/Usage#Choosing_Parameters)
     + [Common Problems](https://github.com/jrpeters/AreaCon/wiki/Usage#Problems)
 * [Partition Objects](https://github.com/jrpeters/AreaCon/wiki/Usage#Partition)
