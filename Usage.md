@@ -1,6 +1,7 @@
 This page provides detailed information about key operations and objects in AreaCon.
 
-##Polygons<a name="Polygons"></a>
+<a name="Polygons"></a>
+##Polygons
 ###Creating Polygons<a name="CreatingPolygons"></a>
 Polygons are the most basic object involved in partitioning operations, since a partition (at least, in this context), is essentially a collection of polygons. In its current form, AreaCon can only store polygons that are _simple_, that is, polygons that consist of a single shape with non-intersecting edges (this is all that is necessary to perform the operations that AreaCon is designed for). Simple polygons are created and stored using the `Poly` class, which primarily serves as a container for storing the list of vertices which make up the polygon. Individual vertices are stored using the `Point` class, and the vertex list is stored as a `std::vector`. 
 
@@ -8,7 +9,8 @@ Polygons are the most basic object involved in partitioning operations, since a 
 
 Upon construction of a polygon, AreaCon automatically runs a few basic checks to ensure dimensional consistency; however, it does not explicitly run a check to verify that edges are non-intersecting. Attempting to use non-simple polygons will result in undefined behavior.
 
-###Creating A Polygon for Partitioning<a name="PolyPartition"></a>
+<a name="PolyPartition"></a>
+###Creating A Polygon for Partitioning
 
 Polygons that are to be used for partitioning have the additional requirement that they must be _convex_ (this is an algorithmic requirement). Once again, as of right now, AreaCon does not automatically run checks to ensure that the regions that are being fed into the partitioning algorithm are convex (possibly an addition for the next version). Initializing a partitioning object with a non-convex region will result in undefined behavior.
 
@@ -16,11 +18,13 @@ Polygons that are to be used for partitioning have the additional requirement th
 
 A more quantitative (but slightly more tedious) check is to see if all of the interior angles are less than 180 degrees. 
 
-##Density Functions<a name="Density"></a>
+<a name="Density"></a>
+##Density Functions
 
 The other major driving force in a generic area-constrained partitioning problem is the underlying prior probability density function (sometimes just called a "prior"). Indeed, the entire reason for constructing an area-constrained partition of a polygonal space is so that each individual region has a pre-specified weighted area, and the prior is what determines how this area is calculated. As such, it is crucial that users of AreaCon understand precisely how the software represents and handles priors to ensure that the results produced by the software are consistent with the underlying environment.
 
-###Discretizing Density Functions <a name="Discretizing_Density"></a>
+<a name="Discretizing_Density"></a>
+###Discretizing Density Functions 
 
 Although AreaCon performs geometric manipulations of polygons in continuous space, it requires a discrete representation of the underlying prior in order to perform integration and other operations required by the partitioning algorithm. Therefore, the software implicitly assumes that there is a uniform grid that covers the polygonal region of interest, and that the value of some continuous prior evaluated at each grid point is available. AreaCon stores the list of values as a representation of the continuous function. 
 
@@ -32,14 +36,19 @@ To create a discrete density that can be used by AreaCon, users should do the fo
 
 Once the density grid is created and values are assigned, all that remains is to create a vectorized version of the density. To do so, simply create a `std::vector<double>` of size _Nx*Ny_ (called, for instance, `Example`) and store the density grid as follows: Assign indices ranging _0_ to _Nx-1_ to the grid columns, starting from the left side and working right, and assign indices ranging from _0_ to _Ny-1_ to the grid rows, starting from the bottom and working up. Then, store the value associated with the _(i,j)_th grid point in `Example[i*Ny+j]`.
 
-###Graphical Example<a name = "Example"></a>  
+<a name = "Example"></a>
+###Graphical Example  
 <p align = "center">[[https://github.com/jrpeters/AreaCon/blob/gh-pages/images/Density_Example.jpg]]</p>
 
-###Centroid Calculation with Density objects<a name="Centroids"></a> 
+<a name="Centroids"></a> 
+###Centroid Calculation with Density objects
 
-##Algorithmic Parameters<a name= "Parameters"></a>
+<a name= "Parameters"></a>
+##Algorithmic Parameters
 AreaCon computes partitions over a continuous space by discretizing the space and subsequently simulating solution curves to a continuous-time differential equation. As such, the behavior of AreaCon is somewhat sensitive to the algorithmic parameters that are chosen. The purpose of this section is to give some guidance as to how to choose appropriate parameters for your problem. 
-###Parameter Descriptions<a name = "Descriptions"></a>
+
+<a name = "Descriptions"></a>
+###Parameter Descriptions
 
 ####`Parameters::centers_step`
 
@@ -81,7 +90,8 @@ There are many instances in which it is necessary to determine if entities in 2D
 
 These parameters specify the number of columns and rows, respectively, of grid points used for the discrete representation of the prior density. For example, if `Density::Nx = 50, Density::Ny = 100` AreaCon assumes that the density is represented via a uniform grid with 50 columns and 100 rows of points (see [Density](#Density)).
 
-###Choosing Appropriate Parameters<a name = "Choosing_Parameters"></a>
+<a name = "Choosing_Parameters"></a>
+###Choosing Appropriate Parameters
 
 The process of choosing appropriate parameter values is somewhat delicate, and is heavily influenced by a number of factors, including the characteristics of the particular problem or class of problems of interest, the desired degree of accuracy, and speed requirements. AreaCon has been defined with default parameter values that (at least in the author's experience) produce reasonable solutions in reasonable time for a number of common partitioning problems. However, it is impossible to define a set of universally appropriate values, so it is important that users take a moment to consider the affects of parameters on their particular problem. The list here is provided to give a bit of guidance to this process.
 
@@ -101,7 +111,8 @@ The process of choosing appropriate parameter values is somewhat delicate, and i
 
 **Recommendation:** Choose `Density::Ny, Density::Ny` small, choose `Parameters::volume_tolerance` and `Parameters::convergence_criterion` as large as possible, choose all step-sizes (with the exception of `Parameters::centers_step`, which won't affect accuracy) reasonably large (although one needs to be careful to retain numerical stability), and choosing a small value for `Parameters::max_iterations_volume`.
 
-###Common Problems with Parameter Selection<a name = "Problems"></a>
+<a name = "Problems"></a>
+###Common Problems with Parameter Selection
 
 Here are a few common issues and some parameter adjustments that may help.
 
@@ -128,7 +139,8 @@ Here are a few common issues and some parameter adjustments that may help.
 ####General Rule
 If accuracy or stability is an issue, decrease step sizes (except for `Parameters::centers_step`), decrease error tolerances, and increase the max allowable iterations. If speed is an issue, then do the opposite. 
 
-##Partition Objects<a name = "Partition"></a>
+<a name = "Partition"></a>
+##Partition Objects
 
 The `Partition` object is the main platform for performing partitioning operations. This section discusses the proper creation, initialization, and usage of these objects for partitioning calculations. 
 
@@ -142,19 +154,22 @@ Creating the actual partition object is straightforward once all of the necessar
 
 A default constructor does exist for the `Partition` class, but nothing useful can really be done until the aforementioned variables are set. This can be done after creation of an initial `Partition` object using `Partition::SetPartitionVariables`.
 
-###Initializing the Partition Object<a name = "Initialize"></a>
+<a name = "Initialize"></a>
+###Initializing the Partition Object
 
 After creating the `Partition` object, there is one additional initialization step that needs to be done before the final partitioning calculation is started: initial values for the centers (generators) and weights need to be chosen. This step is accomplished by calling `Partition::InitializePartition`. If the function is called with no arguments, AreaCon will automatically choose an appropriate initial values. However, the user also has the option of manually choosing the initial centers and weights. If manually chosen, care must be taken to ensure that centers are distinct and lie within the region of interest, otherwise errors will occur. 
 
 Automatically generated centers and weights will allow AreaCon to calculate a high-quality solution. However, if additional information about the operational environment is known, then initial centers and weights can be strategically chosen in a way that can drastically speed computation time. For example, it _may_ be beneficial to cluster the initial centers in regions of high density, and choose initial weights proportional to the desired region areas. 
 
-###Calculating Partitions<a name="Calculating_Partitions">
+<a name="Calculating_Partitions">
+###Calculating Partitions
 
 Once a `Partition` object is created and initialized, then the main partitioning operation is called via the function `Partition::Calculate_Partition`. Notice that the inputs to the function determine if the output is to be recorded via a text file.
 
 Once the calculation finishes, the covering and centers can be accessed via the functions `Partition::GetCovering` and `Partition::GetCenters`, respectively. More information and low level details about function usage is found in the [source documentation](http://www.areacon.org/Documentation).
 
-##Other Tips<a name="Tips"></a>
+<a name="Tips"></a>
+##Other Tips
 
 * Before performing any partitioning calculations, make absolutely sure that the region that is being partitioned is convex. If it is not, AreaCon will behave unpredictably. There are a few cases where it is possible to calculate partitions of non-convex areas using AreaCon (see [example](http://github.com/jrpeters/AreaCon/wiki/Examples)); however, the library is not designed for this case and AreaCon will not produce a meaningful solution in the general case.
 
