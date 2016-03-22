@@ -81,7 +81,7 @@ There are many instances in which it is necessary to determine if entities in 2D
 
 These parameters specify the number of columns and rows, respectively, of grid points used for the discrete representation of the prior density. For example, if `Density::Nx = 50, Density::Ny = 100` AreaCon assumes that the density is represented via a uniform grid with 50 columns and 100 rows of points (see [Density](#Density)).
 
-###Choosing Appropriate Parameters
+###Choosing Appropriate Parameters<a name = "Choosing_Parameters"></a>
 
 The process of choosing appropriate parameter values is somewhat delicate, and is heavily influenced by a number of factors, including the characteristics of the particular problem or class of problems of interest, the desired degree of accuracy, and speed requirements. AreaCon has been defined with default parameter values that (at least in the author's experience) produce reasonable solutions in reasonable time for a number of common partitioning problems. However, it is impossible to define a set of universally appropriate values, so it is important that users take a moment to consider the affects of parameters on their particular problem. The list here is provided to give a bit of guidance to this process.
 
