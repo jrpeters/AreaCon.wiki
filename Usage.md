@@ -2,7 +2,8 @@ This page provides detailed information about key operations and objects in Area
 
 <a name="Polygons"></a>
 ##Polygons
-###Creating Polygons<a name="CreatingPolygons"></a>
+<a name="CreatingPolygons"></a>
+###Creating Polygons
 Polygons are the most basic object involved in partitioning operations, since a partition (at least, in this context), is essentially a collection of polygons. In its current form, AreaCon can only store polygons that are _simple_, that is, polygons that consist of a single shape with non-intersecting edges (this is all that is necessary to perform the operations that AreaCon is designed for). Simple polygons are created and stored using the `Poly` class, which primarily serves as a container for storing the list of vertices which make up the polygon. Individual vertices are stored using the `Point` class, and the vertex list is stored as a `std::vector`. 
 
 **IMPORTANT:** The vertices making up the polygon must appear in **counterclockwise** order in the vector `Polygon::Vertices`, and no vertex can be repeated. For example, if we wanted to create a polygon object called "mypoly" whose corners are (0,0), (0,1), (1,1), and (1,0), we would use `Poly mypoly({Point(0,0), Point(1,0), Point(1,1), Point(0,1)})`. Note that the default constructor for `poly` produces an empty vertex list.
