@@ -145,7 +145,8 @@ If accuracy or stability is an issue, decrease step sizes (except for `Parameter
 
 The `Partition` object is the main platform for performing partitioning operations. This section discusses the proper creation, initialization, and usage of these objects for partitioning calculations. 
 
-###Creating a Partition Object<a name = "Creating_Partition"></a>
+<a name = "Creating_Partition"></a>
+###Creating a Partition Object
 
 Creating the actual partition object is straightforward once all of the necessary components have been created. To create a meaningful partition object, the following are required at the time of creation: 
 * The number of regions, `NRegions`,
