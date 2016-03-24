@@ -38,6 +38,56 @@ The result is shown below:
 
 ##Partitioning Over a Gaussian Mixture Density
 
+In this example, we partition a rectangular region with vertices _(0,0), (20,0), (20,40),_ and _(0,40)_, subject to a prior density function that is a mixture of 3 Gaussians of means _(10,5)_, _(30,10)_, and _(15,35)_, respectively, and each with covariance matrix _2*I_, where _I_ is the identity matrix. We seek _20_ regions of equal area. 
+Here, we also demonstrate how to write data to a file. 
+
+   //Include the AreaCon header and use namespace
+    #include areacon.h
+    using namespace AreaCon;
+
+    //Main Program
+    int main(void){
+
+    //Create the polygon to be partitioned (vertices must be ordered in counter-clockwise order) and get extrema.
+    std::vector<Point> vertices = {Point(0,0), Point(20,0), Point(20,40), Point(0,40)};
+    Poly Region(vertices);
+    double minx, maxx, miny, maxy;
+    Region.GetExtrema(minx, miny, maxx, maxy);
+
+    //Create Density
+    int Nx = 200, Ny = 200;
+    double value1, value2, value3;
+    double dx = (maxx-minx)/(Nx-1), dy = (maxy-miny)/(Ny-1), x,y;
+    vector<double> values(Nx*Ny);
+    for (int ii = 0;ii<Nx;ii++){
+        x = minx+dx*ii;
+        for (int jj = 0;jj<Ny;jj++){
+            y = miny+dy*jj;
+            value1 = (1.0/(8*PI))*exp(-0.5*((pow(x-10,2)/4)+ (pow(y-5,2)/4)));
+            value2 = (1.0/(8*PI))*exp(-0.5*((pow(x-30,2)/4)+ (pow(y-10,2)/4)));
+            value2 = (1.0/(8*PI))*exp(-0.5*((pow(x-15,2)/4)+ (pow(y-35,2)/4)));
+            values[Ny*ii+jj] = value1+value2+value3;
+        }
+    }
+
+    //Create Density Object and Write to File
+    Density prior(Region, Nx, Ny, values);
+    prior.WriteToFile("DENSITY_FILENAME");
+
+    //Specify desired areas (will be normalized automatically)
+    int NRegions = 10;
+    vector<double> desired(NRegions,0.1);
+    
+    //Create Partition Object
+    Partition Covering(NRegions, prior, desired);
+
+    //Initialize Partition
+    Covering.InitializePartition();
+    
+    //Calculate Partition and Write Result to File
+    Covering.CalculatePartition(true, "PARTITION_FILENAME", "CENTERS_FILENAME");
+
+
 ##Partitioning of a Non-Convex Region
 
 ##Calculating the Centroid of a Polygon
