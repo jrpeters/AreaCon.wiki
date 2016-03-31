@@ -62,7 +62,7 @@ Here, we also demonstrate how to write data to a file, and how to use non-defaul
     Region.GetExtrema(minx, miny, maxx, maxy);
 
     //Create Density
-    int Nx = 200, Ny = 200;
+    int Nx = 400, Ny = 400;
     double value1, value2, value3;
     double dx = (maxx-minx)/(Nx-1), dy = (maxy-miny)/(Ny-1), x,y;
     std::vector<double> values(Nx*Ny);
