@@ -101,3 +101,38 @@ The result is shown below:
 ##Partitioning of a Non-Convex Region
 
 ##Calculating the Centroid of a Polygon
+
+The example illustrates how the `Density` objects contained in AreaCon can be used to calculate the centroids of arbitrary polygons. Here, we choose oddly-shaped polygons: the first with vertices _(5,18), (0,40), (0,0)_, and the second with vertices _(0,0), (20,0), (20,10), (15,10), (15, 5), (5,5), (5,10), (0,10)_. Note that the second polygon is non-convex. We perform the calculation over a uniform density.
+    
+    //Include the AreaCon header and use namespace
+    #include "areacon.h"
+    using namespace AreaCon;
+
+    //Main Program
+    int main(void){
+
+    //Create a polygon that encapsulates the two polygons of interest
+    std::vector<Point> vertices = {Point(0,0), Point(20,0), Point(20,40), Point(0,40)};
+    Poly Region(vertices);
+    
+    //Create a Uniform Density over the bounding polygon
+    int Nx = 400, Ny = 400;
+    Density Prior(Region, Nx, Ny, std::vector<double>(Nx*Ny, 1));
+    
+    //Create Polygons for Centroid calculation
+    vertices = {Point(5,18), Point(0,40), Point(0,0)};
+    Poly Poly1(vertices);
+    vertices = {Point(0,0), Point(20,0), Point(20,10), Point(15,10), Point(15, 5), Point(5,5), Point(5,10), Point(0,10)};
+    Poly Poly2(vertices);
+    
+    //Calculate the Centroids
+    double volume1, volume2;
+    volume1 = Prior.CalculateWeightedArea(Poly1);
+    volume2 = Prior.CalculateWeightedArea(Poly2);
+    
+    Point Centroid1, Centroid2;
+    Centroid1 = Prior.CalculateCentroid(Poly1, volume1);
+    Centroid2 = Prior.CalculateCentroid(Poly2, volume2);
+    }
+
+The true centroids of the specified polygons are _(1.68, 19.33)_ and _(10, 4.17)_. The above code places the centroid of the first polygon at about _(1.68, 19.31)_ and the centroid of the second polygon at _(10.03, 4.18)_. Choosing _Nx = 800, Ny = 800_ and running the same code produces slightly more accurate results, placing the centroid of the first polygon at _(1.68, 19.32)_ and the centroid of the second polygon at _(10, 4.17)_.  
