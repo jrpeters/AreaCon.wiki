@@ -95,6 +95,9 @@ Here, we also demonstrate how to write data to a file, and how to use non-defaul
     Covering.CalculatePartition(true, "PARTITION_FILENAME", "CENTERS_FILENAME");
     }
 
+The result is shown below:
+<p align ="center"><img src = "https://github.com/jrpeters/AreaCon/blob/gh-pages/images/Example2.jpg" width = "50%"></img></p>
+
 ##Partitioning of a Non-Convex Region
 
 ##Calculating the Centroid of a Polygon
