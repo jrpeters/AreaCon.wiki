@@ -42,7 +42,11 @@ Once the density grid is created and values are assigned, all that remains is to
 <p align = "center">[[https://github.com/jrpeters/AreaCon/blob/gh-pages/images/Density_Example.jpg]]</p>
 
 <a name="Centroids"></a> 
-###Centroid Calculation with Density objects
+###Area and Centroid Calculations with Density Objects
+
+One particularly useful tool that AreaCon provides is the explicit ability to calculate the weighted area and centroid of a polygon whose density is defined via a `Density` object. Indeed, given a `Density` object, the weighted area of any (non-convex, simple) polygon that lies entirely within `Density::Region` can be calculated via the function `Density::CalculateWeightedArea`, and its corresponding centroid can be calculated with `Density::CalculateCentroid`. Note that the weighted area of the polygon of interest is one of the inputs to `Density::CalculateCentroid`, so it is usually necessary to first call `Density::CalculateWeightedArea`before doing centroid calculations.
+
+When using this functionality, it is especially important to ensure that the polygon being used for centroid calculation does not have _any_ points that lie outside of the polygon `Density::Region`, or else errors will occur. It is also important to note that the centroid calculation is done by interpolating over the density grid, and thus the accuracy of the result is directly proportional to `Density::Nx` and `Density::Ny`.    
 
 <a name= "Parameters"></a>
 ##Algorithmic Parameters
