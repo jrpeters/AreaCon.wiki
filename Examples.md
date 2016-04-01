@@ -100,6 +100,8 @@ The result is shown below:
 
 ##Partitioning of a Non-Convex Region
 
+<p align ="center"><img src = "https://github.com/jrpeters/AreaCon/blob/gh-pages/images/Example3.jpg" width = "50%"></img></p>
+
 ##Calculating the Centroid of a Polygon
 
 The example illustrates how the `Density` objects contained in AreaCon can be used to calculate the centroids of arbitrary polygons. Here, we choose oddly-shaped polygons: the first with vertices _(5,18), (0,40), (0,0)_, and the second with vertices _(0,0), (20,0), (20,10), (15,10), (15, 5), (5,5), (5,10), (0,10)_. Note that the second polygon is non-convex. We perform the calculation over a uniform density.
