@@ -95,12 +95,89 @@ Here, we also demonstrate how to write data to a file, and how to use non-defaul
     Covering.CalculatePartition(true, "PARTITION_FILENAME", "CENTERS_FILENAME");
     }
 
-The result is shown below:
+The resulting partition, plotted over the underlying density, is shown below:
 <p align ="center"><img src = "https://github.com/jrpeters/AreaCon/blob/gh-pages/images/Example2.jpg" width = "50%"></img></p>
 
 ##Partitioning of a Non-Convex Region
 
+This example shows how, in some circumstances, AreaCon **may** be able to calculate the partition of a non-convex region through clever construction of an appropriate density function. Since the partitioning region **must** be convex for AreaCon to work properly, the proper way to attempt partitioning of a non-convex region of interest is by using these steps:
+
+1. Find the convex hull of the region of interest,
+2. Create a density function over the entire convex hull, but constrain the support to be a subset of the non-convex region of interest,
+3. Use AreaCon to partition the convex hull with respect to the previously defined density, and
+4. Define the partition regions as the intersection of the regions produced by AreaCon with the non-convex region of interest. 
+
+**CAUTION:** The user should be advised that AreaCon is not designed to handle non-convex regions, so the method described here may not produce a valid solution in the general case. That is, the resultant regions may have undesirable properties, e.g., individual regions may be disconnected, centers (generators) may not lie within the associated region, etc. However, this method may prove useful in select scenarios.
+
+For this example, a non-convex region having vertices _(0,0),(5,5),(10,0),(10,10),_ and _(0,10)_ is partitioned into two equal area regions, subject to density that is a combination of a uniform density and a Gaussian density. The code is shown below.
+
+    //Include the AreaCon header and use namespace
+    #include areacon.h
+    #define PI 3.14159265
+    using namespace AreaCon;
+
+    //Select Parameters (Optional: May use default if desired)
+    int main(void){
+    double line_int_step = 0.1, weights_step = 1, centers_step = 1,volume_tolerance = 0.0025;
+    double convergence_criterion = 0.01, max_iterations_volume = 100, max_iterations_centers = 500;
+    
+    Parameters new_params(line_int_step, weights_step, centers_step, volume_tolerance, convergence_criterion, max_iterations_volume, max_iterations_centers);
+    
+    
+    
+    //Create Region of Interest and a boundary polygon
+    std::vector<Point> vertices = {Point(0,0), Point(5,5), Point(10,0), Point(10,10), Point(0,10)};
+    Poly Region(vertices);
+    vertices = {Point(0,0), Point(10,0), Point(10,10), Point(0,10)};
+    Poly Boundary(vertices);
+    
+    
+    //Get Extrema
+    double minx, maxx, miny, maxy;
+    Boundary.GetExtrema(minx, miny, maxx, maxy);
+
+    //Create Density over the boundary polygon. If a point lies outside of our polygon of interest, define the value of the prior to be zero Note that we can use Poly::pnpoly for this purpose.
+
+    int Nx = 400, Ny = 400;
+    double value1, value2 = 0.001;
+    double dx = (maxx-minx)/(Nx-1), dy = (maxy-miny)/(Ny-1), x,y;
+    std::vector<double> values(Nx*Ny);
+    for (int ii = 0;ii<Nx;ii++){
+        x = minx+dx*ii;
+        for (int jj = 0;jj<Ny;jj++){
+            y = miny+dy*jj;
+            if (Region.pnpoly(Point(x,y))){
+                value1 = (1.0/(1*PI))*exp(-0.5*((pow(x-3,2))+ (pow(y-5,2))));
+            }else{
+                value1 = 0;
+            }
+            values[Ny*ii+jj] = value1+value2;
+        }
+    }
+        
+    //Create Density object and Write to File
+    Density prior(Boundary, Nx, Ny, values);
+    prior.WriteToFile("DENSITY FILENAME");
+
+    //Specify desired areas (will be normalized automatically)
+    int NRegions = 2;
+    std::vector<double> desired(NRegions,0.1);
+
+    //Create Partition Object
+    Partition Covering(NRegions, prior, desired, new_params);
+
+    //Initialize Partition
+    Covering.InitializePartition();
+
+    //Calculate Partition and Write Result to File
+    Covering.CalculatePartition(true, "PARTITION FILENAME", "CENTERS FILENAME");
+    }
+    
+Intersecting the regions produced by AreaCon with the original non-convex polygon results in the following (the partition is plotted over a representation of the density):
+
 <p align ="center"><img src = "https://github.com/jrpeters/AreaCon/blob/gh-pages/images/Example3.jpg" width = "50%"></img></p>
+
+Once again, the user should take great caution when trying to use AreaCon with non-convex regions, as it may produce unpredictable results.
 
 ##Calculating the Centroid of a Polygon
 
