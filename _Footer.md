@@ -1,1 +1,1 @@
-Copyright Jeffrey R. Peters | Last Updated April 1, 2016
+&copy; Jeffrey R. Peters | Last Updated April 1, 2016
